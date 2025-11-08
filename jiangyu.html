@@ -1,0 +1,1383 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江宇智慧（广州）科技发展有限公司</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- ScrollTrigger 插件 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        dark: {
+                            100: '#d1d5db',
+                            200: '#9ca3af',
+                            300: '#6b7280',
+                            400: '#4b5563',
+                            500: '#374151',
+                            600: '#1f2937',
+                            700: '#111827',
+                            800: '#0f172a',
+                            900: '#0a0f1a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['SF Pro Display', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #0ea5e9, #0369a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bg-gradient {
+            background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #fde047, #a16207);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(12, 74, 110, 0.8), rgba(12, 74, 110, 0.6));
+            z-index: -1;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #fde047;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-nav::after {
+            width: 100%;
+        }
+        
+        .solution-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .solution-card:hover {
+            border-color: #0ea5e9;
+            transform: translateY(-5px);
+        }
+        
+        .solution-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .solution-card:hover .solution-icon {
+            color: #0ea5e9;
+            transform: scale(1.1);
+        }
+        
+        .case-card {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .case-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(12, 74, 110, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            transition: all 0.5s ease;
+        }
+        
+        .case-card:hover .case-overlay {
+            bottom: 0;
+        }
+        
+        #three-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+        }
+        
+        .ai-tool-container {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .ai-tool-input {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .ai-tool-input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+        
+        .ai-result-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .ai-result-container.show {
+            max-height: 500px;
+        }
+        
+        .loading-dots span {
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+        
+        /* 滚动动画类 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 骨架屏效果 */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark-700">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 w-full bg-white bg-opacity-95 shadow-md z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ba80215d3640450c9e02f36242c90da8~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183000&amp;x-signature=kV9eNsIkddlqZT5tflhWQeQ%2FwR8%3D" alt="江宇智慧科技" class="h-12">
+                <span class="ml-3 text-xl font-bold text-primary-800 hidden md:block">江宇智慧（广州）科技发展有限公司</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link active-nav font-medium">首页</a>
+                <a href="#about" class="nav-link font-medium">关于我们</a>
+                <a href="#cases" class="nav-link font-medium">服务案例</a>
+                <a href="#solutions" class="nav-link font-medium">解决方案</a>
+                <a href="#ai-tool" class="nav-link font-medium">AI智能工具</a>
+                <a href="#contact" class="nav-link font-medium">联系我们</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-dark-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="nav-link py-2 font-medium">首页</a>
+                <a href="#about" class="nav-link py-2 font-medium">关于我们</a>
+                <a href="#cases" class="nav-link py-2 font-medium">服务案例</a>
+                <a href="#solutions" class="nav-link py-2 font-medium">解决方案</a>
+                <a href="#ai-tool" class="nav-link py-2 font-medium">AI智能工具</a>
+                <a href="#contact" class="nav-link py-2 font-medium">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏英雄区 -->
+    <section id="home" class="hero-section flex items-center justify-center">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3b848431267144568c09169593e19855~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183007&amp;x-signature=1rNpxX9aWYq06lAYw1NUbc8F5Ig%3D" alt="办公场景" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container mx-auto px-4 z-10">
+            <div class="hero-content text-center text-white">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    智慧采购解决方案<br>
+                    <span class="text-secondary-300">助力大型国企数字化转型</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                    江宇智慧为国家电网、南方电网、国电投等大型国企提供专业的办公类物资采购计划服务
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#solutions" class="bg-secondary-500 hover:bg-secondary-600 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                        了解解决方案
+                    </a>
+                    <a href="#contact" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary-800 font-medium py-3 px-8 rounded-full transition-all duration-300">
+                        联系我们
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">关于江宇智慧</h2>
+                <div class="w-24 h-1 bg-secondary-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-6 text-primary-800">专注大型国企办公物资采购服务</h3>
+                    <p class="text-lg mb-6">
+                        江宇智慧（广州）科技发展有限公司成立于2015年，是一家专注于为大型国央企提供办公类物资采购计划服务的科技企业。
+                    </p>
+                    <p class="text-lg mb-6">
+                        我们的核心团队拥有丰富的国企服务经验，深刻理解国企采购流程和需求，致力于通过数字化、智能化手段提升采购效率，降低采购成本。
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-center">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-building text-primary-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">50+</h4>
+                                <p class="text-sm text-gray-600">合作国企</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-users text-primary-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">100+</h4>
+                                <p class="text-sm text-gray-600">专业团队</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-project-diagram text-primary-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">1000+</h4>
+                                <p class="text-sm text-gray-600">成功项目</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-primary-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">15+</h4>
+                                <p class="text-sm text-gray-600">服务城市</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/24185fda43604564a9d39eab0e9309d9~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183018&amp;x-signature=HUcCENSLwpDLLvM4ThTn2qYsuFA%3D" alt="国企合作" class="rounded-lg shadow-xl w-full">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                            <div class="flex items-center">
+                                <div class="bg-secondary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-chart-line text-secondary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primary-800">采购效率提升</h4>
+                                    <p class="text-2xl font-bold text-secondary-600">40%+</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                            <div class="flex items-center">
+                                <div class="bg-secondary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-coins text-secondary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primary-800">采购成本降低</h4>
+                                    <p class="text-2xl font-bold text-secondary-600">25%+</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 核心优势 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold text-center mb-12">我们的核心优势</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in card-hover">
+                        <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-user-shield text-primary-600 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">国企服务经验</h4>
+                        <p class="text-gray-600">
+                            深入了解国家电网、南方电网等大型国企的采购流程和需求，拥有丰富的行业经验和成功案例。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in card-hover" style="transition-delay: 0.2s;">
+                        <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-brain text-primary-600 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">AI智能采购</h4>
+                        <p class="text-gray-600">
+                            运用人工智能技术，实现采购需求智能分析、供应商智能匹配和采购计划智能生成。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in card-hover" style="transition-delay: 0.4s;">
+                        <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">全流程风控</h4>
+                        <p class="text-gray-600">
+                            建立完善的采购全流程风险控制体系，确保采购过程合规、透明、高效。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务案例 -->
+    <section id="cases" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">服务案例</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    我们为众多大型国企提供专业的办公物资采购解决方案，以下是部分成功案例
+                </p>
+                <div class="w-24 h-1 bg-secondary-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 案例1 -->
+                <div class="case-card rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/24185fda43604564a9d39eab0e9309d9~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183018&amp;x-signature=HUcCENSLwpDLLvM4ThTn2qYsuFA%3D" alt="南方电网" class="w-full h-64 object-cover">
+                    <div class="case-overlay">
+                        <h3 class="text-xl font-bold text-white mb-2">南方电网</h3>
+                        <p class="text-gray-200 mb-4">
+                            为南方电网提供办公物资集中采购平台建设，实现全流程电子化采购管理。
+                        </p>
+                        <div class="flex items-center text-white">
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded mr-2">采购平台</span>
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded">电子化</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例2 -->
+                <div class="case-card rounded-lg overflow-hidden shadow-lg fade-in" style="transition-delay: 0.2s;">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3b848431267144568c09169593e19855~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183007&amp;x-signature=1rNpxX9aWYq06lAYw1NUbc8F5Ig%3D" alt="国家电网" class="w-full h-64 object-cover">
+                    <div class="case-overlay">
+                        <h3 class="text-xl font-bold text-white mb-2">国家电网</h3>
+                        <p class="text-gray-200 mb-4">
+                            为国家电网开发AI智能采购需求分析系统，提升采购计划准确性和效率。
+                        </p>
+                        <div class="flex items-center text-white">
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded mr-2">AI系统</span>
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded">需求分析</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例3 -->
+                <div class="case-card rounded-lg overflow-hidden shadow-lg fade-in" style="transition-delay: 0.4s;">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/514e69e610154f9dbe9e7bfd2d30224c~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183029&amp;x-signature=h2tfCGGq8D7EClUKPr8vAcJ7S7k%3D" alt="国电投" class="w-full h-64 object-cover">
+                    <div class="case-overlay">
+                        <h3 class="text-xl font-bold text-white mb-2">国电投</h3>
+                        <p class="text-gray-200 mb-4">
+                            为国电投提供办公物资供应链优化服务，降低采购成本，提高供应链效率。
+                        </p>
+                        <div class="flex items-center text-white">
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded mr-2">供应链</span>
+                            <span class="bg-secondary-500 text-xs px-2 py-1 rounded">成本优化</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 合作伙伴 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold text-center mb-12">合作伙伴</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-center h-24 fade-in">
+                        <span class="text-2xl font-bold text-primary-800">国家电网</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-center h-24 fade-in" style="transition-delay: 0.1s;">
+                        <span class="text-2xl font-bold text-primary-800">南方电网</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-center h-24 fade-in" style="transition-delay: 0.2s;">
+                        <span class="text-2xl font-bold text-primary-800">国电投</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-center h-24 fade-in" style="transition-delay: 0.3s;">
+                        <span class="text-2xl font-bold text-primary-800">华能</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-center h-24 fade-in" style="transition-delay: 0.4s;">
+                        <span class="text-2xl font-bold text-primary-800">国铁集团</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 解决方案 -->
+    <section id="solutions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">解决方案</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    我们提供全方位的办公物资采购解决方案，满足大型国企的各种采购需求
+                </p>
+                <div class="w-24 h-1 bg-secondary-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 解决方案1 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-file-alt text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">采购计划管理</h3>
+                    <p class="text-gray-600 mb-6">
+                        根据企业需求和历史数据，制定科学合理的采购计划，提高采购准确性和效率。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>需求分析与预测</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购预算管理</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购计划编制与执行</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 解决方案2 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in" style="transition-delay: 0.2s;">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">供应商管理</h3>
+                    <p class="text-gray-600 mb-6">
+                        建立完善的供应商评估和管理体系，确保采购质量和供应链稳定性。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>供应商准入与评估</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>供应商绩效评价</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>供应商关系维护</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 解决方案3 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in" style="transition-delay: 0.4s;">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">采购平台建设</h3>
+                    <p class="text-gray-600 mb-6">
+                        开发和实施电子化采购平台，实现采购全流程线上化管理。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购需求提交</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>招标与竞价</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>合同管理与执行</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 解决方案4 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-pie text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">采购数据分析</h3>
+                    <p class="text-gray-600 mb-6">
+                        通过大数据分析，提供采购决策支持，优化采购策略。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购成本分析</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购效率评估</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>采购风险预警</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 解决方案5 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in" style="transition-delay: 0.2s;">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-truck text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">物流与库存管理</h3>
+                    <p class="text-gray-600 mb-6">
+                        优化物流配送和库存管理，降低库存成本，提高响应速度。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>库存水平优化</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>物流配送方案</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>库存监控与预警</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 解决方案6 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-lg fade-in" style="transition-delay: 0.4s;">
+                    <div class="solution-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">采购风险管理</h3>
+                    <p class="text-gray-600 mb-6">
+                        建立采购全流程风险控制体系，确保采购合规、透明。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>合规性检查</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>风险识别与评估</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>风险应对策略</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 产品展示 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold text-center mb-12">产品展示</h3>
+                
+                <!-- 电力配套用品 -->
+                <div class="mb-16">
+                    <h4 class="text-xl font-bold mb-6 text-primary-800">电力配套用品</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c6ef703e11aa4d10bd556b05101958e2~tplv-a9rns2rl98-image.image?rcl=202511081703277932FF8B18E0524DEB18&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1763197411&amp;x-signature=MJMoRzoNLPR8F9dVCleFtjSFqsI%3D" alt="电力配套用品" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">电力电气用品套装</h5>
+                            <p class="text-gray-600 text-sm">包含多种电力设备和配件，满足电力企业日常运维需求</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.2s;">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/1badf76f13e7485886f078d20c137596~tplv-a9rns2rl98-image.image?rcl=20251108164810E35FA542BCA63B8D9E9D&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183792&amp;x-signature=RyvLbr4L8UxHSlPm5p4t%2FEdiJWk%3D" alt="电力电缆" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">电力电缆延长线</h5>
+                            <p class="text-gray-600 text-sm">高品质电力电缆，适用于各种电力设备连接</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.4s;">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/972f53f2af1c447da968ce9c66168419~tplv-a9rns2rl98-image.image?rcl=20251108164810E35FA542BCA63B8D9E9D&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183899&amp;x-signature=JI5AwlMBWwzRIXCYRSnkvMntiTQ%3D" alt="电力安全防护装备" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">电力安全防护装备</h5>
+                            <p class="text-gray-600 text-sm">包括安全帽、绝缘手套等电力作业安全防护用品</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 办公文具 -->
+                <div class="mb-16">
+                    <h4 class="text-xl font-bold mb-6 text-primary-800">办公文具</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/748b84667eee47d89f9664b365c1146e~tplv-a9rns2rl98-image.image?rcl=20251108164810E35FA542BCA63B8D9E9D&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183793&amp;x-signature=FIxraLxqiLytcYqOK4PXTk5KaK4%3D" alt="办公文具套装" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">商务办公文具套装</h5>
+                            <p class="text-gray-600 text-sm">包含笔记本、文件夹、笔筒等全套办公文具</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.2s;">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/bd35fee714034af485fd93090437682a~tplv-a9rns2rl98-image.image?rcl=20251108171117F96C6800B6BA4348C8F9&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1763197882&amp;x-signature=ZGS8Of6I1AJ1TXbGIHwEDEEb0L8%3D" alt="记事本套装" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">高级记事本套装</h5>
+                            <p class="text-gray-600 text-sm">高品质皮质记事本，适合商务办公使用</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.4s;">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/74bae3b1e7304f56aaa624783a63aed2~tplv-a9rns2rl98-image.image?rcl=20251108170255EDBC53759834354CE4A9&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1763197379&amp;x-signature=W3AU12p9m8irp8Kcp2e9k50mF0Q%3D" alt="文具礼盒" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">商务礼品文具礼盒</h5>
+                            <p class="text-gray-600 text-sm">精美文具礼盒，适合企业礼品和商务馈赠</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 打印机硒鼓耗材 -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-primary-800">打印机硒鼓耗材</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/d41750302ffc45ffb43327e2a16a8945~tplv-a9rns2rl98-image.image?rcl=20251108164810E35FA542BCA63B8D9E9D&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183792&amp;x-signature=Zj8MIF4VacB9EAdDGZEk0gf5HQU%3D" alt="彩色硒鼓" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">彩色打印机硒鼓</h5>
+                            <p class="text-gray-600 text-sm">高品质彩色硒鼓，适用于各种彩色激光打印机</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.2s;">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/485ab5c8aefd40b89e8e35bc11f10e58~tplv-a9rns2rl98-image.image?rcl=20251108170111EC4D8AD37E4EC98C1EE5&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1763197275&amp;x-signature=TJ6Jw9ORjpywWDh9585A40lms%2F4%3D" alt="黑色硒鼓" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">黑色激光打印机硒鼓</h5>
+                            <p class="text-gray-600 text-sm">高容量黑色硒鼓，打印质量清晰，使用寿命长</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md fade-in" style="transition-delay: 0.4s;">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/22888b6cd2c3444f9db01e3dbd2b90d9~tplv-a9rns2rl98-image.image?rcl=20251108170154DC6327BBF2DDF68E4C83&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1763197318&amp;x-signature=7ams5Kkel7Ok5cPMIqGT7RXgvGY%3D" alt="硒鼓套装" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <h5 class="font-bold mb-2">硒鼓耗材套装</h5>
+                            <p class="text-gray-600 text-sm">包含多种型号硒鼓，满足企业不同打印设备需求</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3D产品展示 -->
+                <div class="mt-16">
+                    <h4 class="text-xl font-bold mb-6 text-primary-800">智能采购平台</h4>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div id="three-container" class="fade-in"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI智能采购工具 -->
+    <section id="ai-tool" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">AI智能采购需求分析工具</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    输入企业信息，获取个性化采购方案建议
+                </p>
+                <div class="w-24 h-1 bg-secondary-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="ai-tool-container p-8 md:p-12 fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">填写企业信息</h3>
+                        <form id="ai-tool-form" class="space-y-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">企业类型</label>
+                                <select class="ai-tool-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none" id="company-type">
+                                    <option value="">请选择企业类型</option>
+                                    <option value="power">电力企业</option>
+                                    <option value="railway">铁路企业</option>
+                                    <option value="energy">能源企业</option>
+                                    <option value="other">其他类型</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">企业规模</label>
+                                <select class="ai-tool-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none" id="company-size">
+                                    <option value="">请选择企业规模</option>
+                                    <option value="large">大型企业（1000人以上）</option>
+                                    <option value="medium">中型企业（100-1000人）</option>
+                                    <option value="small">小型企业（100人以下）</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">年采购预算（万元）</label>
+                                <input type="number" class="ai-tool-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none" id="budget" placeholder="请输入年采购预算">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">主要采购物资</label>
+                                <select class="ai-tool-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none" id="materials">
+                                    <option value="">请选择主要采购物资</option>
+                                    <option value="office">办公设备</option>
+                                    <option value="it">IT设备</option>
+                                    <option value="furniture">办公家具</option>
+                                    <option value="stationery">办公用品</option>
+                                    <option value="all">全部物资</option>
+                                </select>
+                            </div>
+                            
+                            <button type="button" id="analyze-btn" class="bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 w-full">
+                                开始分析
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">采购方案建议</h3>
+                        <div id="result-container" class="ai-result-container bg-white p-6 rounded-lg shadow-md h-full">
+                            <div id="initial-state" class="text-center py-12">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/19db1b16eaca4215b95fd743fa5ca2e2~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183043&amp;x-signature=dCry3lm%2BK7eD15IiXZ5Y1ZSNRpk%3D" alt="数据分析" class="w-32 h-32 mx-auto mb-6 opacity-50">
+                                <p class="text-gray-500">请填写左侧表单并点击"开始分析"按钮获取采购方案建议</p>
+                            </div>
+                            
+                            <div id="loading-state" class="hidden text-center py-12">
+                                <div class="loading-dots inline-block mb-6">
+                                    <span class="inline-block w-3 h-3 bg-primary-600 rounded-full mx-1"></span>
+                                    <span class="inline-block w-3 h-3 bg-primary-600 rounded-full mx-1"></span>
+                                    <span class="inline-block w-3 h-3 bg-primary-600 rounded-full mx-1"></span>
+                                </div>
+                                <p class="text-gray-700">AI正在分析您的采购需求...</p>
+                            </div>
+                            
+                            <div id="result-state" class="hidden">
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-lg mb-2">企业概况</h4>
+                                    <div class="bg-gray-50 p-4 rounded-lg">
+                                        <p><span class="font-medium">企业类型：</span><span id="result-company-type"></span></p>
+                                        <p><span class="font-medium">企业规模：</span><span id="result-company-size"></span></p>
+                                        <p><span class="font-medium">年采购预算：</span><span id="result-budget"></span>万元</p>
+                                        <p><span class="font-medium">主要采购物资：</span><span id="result-materials"></span></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-lg mb-2">采购方案建议</h4>
+                                    <div class="bg-gray-50 p-4 rounded-lg">
+                                        <p id="result-suggestion"></p>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">预期效益</h4>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                            <p class="text-sm text-gray-600">采购效率提升</p>
+                                            <p class="text-2xl font-bold text-primary-600" id="result-efficiency">35%</p>
+                                        </div>
+                                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                            <p class="text-sm text-gray-600">采购成本降低</p>
+                                            <p class="text-2xl font-bold text-primary-600" id="result-cost">20%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 text-center">
+                                    <button id="download-btn" class="bg-secondary-500 hover:bg-secondary-600 text-white font-medium py-2 px-6 rounded-lg transition-all duration-300">
+                                        <i class="fas fa-download mr-2"></i>下载完整方案
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">联系我们</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    无论您有任何问题或需求，我们的团队随时为您提供支持
+                </p>
+                <div class="w-24 h-1 bg-secondary-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <form class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">发送消息</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">姓名</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">公司</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500" placeholder="请输入您的公司名称">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">电话</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500" placeholder="请输入您的联系电话">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">邮箱</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500" placeholder="请输入您的邮箱地址">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">主题</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500" placeholder="请输入消息主题">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">消息内容</label>
+                            <textarea class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary-500 h-32" placeholder="请输入您的消息内容"></textarea>
+                        </div>
+                        
+                        <button type="button" class="bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 w-full">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="fade-in" style="transition-delay: 0.2s;">
+                    <div class="bg-white p-8 rounded-lg shadow-lg h-full">
+                        <h3 class="text-2xl font-bold mb-6">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">地址</h4>
+                                    <p class="text-gray-600">广州市天河区龙洞商贸城12号</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-primary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">电话</h4>
+                                    <p class="text-gray-600">熊先生-13527717750
+</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-primary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">邮箱</h4>
+                                    <p class="text-gray-600">18884885236@.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-primary-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">工作时间</h4>
+                                    <p class="text-gray-600">周一至周六: 9:00 - 18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-primary-100 p-3 rounded-full hover:bg-primary-200 transition-all duration-300">
+                                    <i class="fab fa-weixin text-primary-600 text-xl"></i>
+                                </a>
+                                <a href="#" class="bg-primary-100 p-3 rounded-full hover:bg-primary-200 transition-all duration-300">
+                                    <i class="fab fa-weibo text-primary-600 text-xl"></i>
+                                </a>
+                                <a href="#" class="bg-primary-100 p-3 rounded-full hover:bg-primary-200 transition-all duration-300">
+                                    <i class="fab fa-linkedin text-primary-600 text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ba80215d3640450c9e02f36242c90da8~tplv-a9rns2rl98-image.image?rcl=202511081636275206619FC5044A474F53&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765183000&amp;x-signature=kV9eNsIkddlqZT5tflhWQeQ%2FwR8%3D" alt="江宇智慧科技" class="h-12 mb-4">
+                    <p class="text-gray-300">
+                        专注为大型国企提供办公类物资采购计划服务，助力企业数字化转型。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-all duration-300">首页</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-all duration-300">关于我们</a></li>
+                        <li><a href="#cases" class="text-gray-300 hover:text-white transition-all duration-300">服务案例</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">解决方案</a></li>
+                        <li><a href="#ai-tool" class="text-gray-300 hover:text-white transition-all duration-300">AI智能工具</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-all duration-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">解决方案</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">采购计划管理</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">供应商管理</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">采购平台建设</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">采购数据分析</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">物流与库存管理</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-white transition-all duration-300">采购风险管理</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+                            <span class="text-gray-300">广州市天河区珠江新城冼村路28号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-2"></i>
+                            <span class="text-gray-300">020-12345678</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2"></i>
+                            <span class="text-gray-300">info@jiangyuzhihui.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 江宇智慧（广州）科技发展有限公司. 保留所有权利.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                        <i class="fab fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                        <i class="fab fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+            
+            // 导航链接高亮
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+        
+        // 移动端菜单
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // 返回顶部按钮
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 滚动动画
+        function checkFadeElements() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkFadeElements);
+        window.addEventListener('load', checkFadeElements);
+        
+        // AI智能采购工具
+        document.getElementById('analyze-btn').addEventListener('click', function() {
+            const companyType = document.getElementById('company-type').value;
+            const companySize = document.getElementById('company-size').value;
+            const budget = document.getElementById('budget').value;
+            const materials = document.getElementById('materials').value;
+            
+            // 表单验证
+            if (!companyType || !companySize || !budget || !materials) {
+                alert('请填写完整信息');
+                return;
+            }
+            
+            // 显示加载状态
+            document.getElementById('initial-state').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            document.getElementById('result-state').classList.add('hidden');
+            
+            // 模拟AI分析过程
+            setTimeout(function() {
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('result-state').classList.remove('hidden');
+                
+                // 显示结果
+                const typeMap = {
+                    'power': '电力企业',
+                    'railway': '铁路企业',
+                    'energy': '能源企业',
+                    'other': '其他类型'
+                };
+                
+                const sizeMap = {
+                    'large': '大型企业（1000人以上）',
+                    'medium': '中型企业（100-1000人）',
+                    'small': '小型企业（100人以下）'
+                };
+                
+                const materialsMap = {
+                    'office': '办公设备',
+                    'it': 'IT设备',
+                    'furniture': '办公家具',
+                    'stationery': '办公用品',
+                    'all': '全部物资'
+                };
+                
+                document.getElementById('result-company-type').textContent = typeMap[companyType];
+                document.getElementById('result-company-size').textContent = sizeMap[companySize];
+                document.getElementById('result-budget').textContent = budget;
+                document.getElementById('result-materials').textContent = materialsMap[materials];
+                
+                // 根据输入生成建议
+                let suggestion = '';
+                
+                if (companyType === 'power' && companySize === 'large') {
+                    suggestion = '基于您的企业规模和行业特点，建议采用集中采购模式，建立供应商评估体系，重点关注IT设备和办公设备的采购成本控制。可考虑引入AI智能采购系统，提升采购效率和准确性。';
+                    document.getElementById('result-efficiency').textContent = '40%';
+                    document.getElementById('result-cost').textContent = '25%';
+                } else if (companyType === 'railway' && companySize === 'medium') {
+                    suggestion = '建议采用混合采购模式，对常用办公用品实施集中采购，对特殊物资采用分散采购。建立库存预警机制，优化库存水平，降低库存成本。';
+                    document.getElementById('result-efficiency').textContent = '30%';
+                    document.getElementById('result-cost').textContent = '18%';
+                } else {
+                    suggestion = '建议建立完善的采购流程和供应商管理体系，实施电子化采购平台，提高采购透明度和效率。根据预算规模，合理分配各类物资的采购比例，优化采购成本结构。';
+                    document.getElementById('result-efficiency').textContent = '35%';
+                    document.getElementById('result-cost').textContent = '20%';
+                }
+                
+                document.getElementById('result-suggestion').textContent = suggestion;
+                
+                // 显示结果容器
+                document.getElementById('result-container').classList.add('show');
+            }, 2000);
+        });
+        
+        // 下载按钮
+        document.getElementById('download-btn').addEventListener('click', function() {
+            alert('完整方案已生成，正在准备下载...');
+        });
+        
+        // Three.js 3D产品展示
+        window.addEventListener('load', function() {
+            const container = document.getElementById('three-container');
+            
+            // 创建场景
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf8fafc);
+            
+            // 创建相机
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // 创建渲染器
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // 添加灯光
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(1, 1, 1);
+            scene.add(directionalLight);
+            
+            // 创建几何体
+            const geometry = new THREE.BoxGeometry(2, 2, 2);
+            
+            // 创建材质
+            const materials = [
+                new THREE.MeshStandardMaterial({ color: 0x0ea5e9 }), // 前面
+                new THREE.MeshStandardMaterial({ color: 0x0ea5e9 }), // 后面
+                new THREE.MeshStandardMaterial({ color: 0x0369a1 }), // 上面
+                new THREE.MeshStandardMaterial({ color: 0x0369a1 }), // 下面
+                new THREE.MeshStandardMaterial({ color: 0x0c4a6e }), // 右面
+                new THREE.MeshStandardMaterial({ color: 0x0c4a6e })  // 左面
+            ];
+            
+            // 创建网格
+            const cube = new THREE.Mesh(geometry, materials);
+            scene.add(cube);
+            
+            // 添加文字
+            const textGeometry = new THREE.PlaneGeometry(1.5, 0.5);
+            const textTexture = createTextTexture('智能采购平台', '#ffffff', '24px Arial');
+            const textMaterial = new THREE.MeshBasicMaterial({ 
+                map: textTexture,
+                transparent: true
+            });
+            const text = new THREE.Mesh(textGeometry, textMaterial);
+            text.position.set(0, 0, 1.01);
+            cube.add(text);
+            
+            // 动画
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                cube.rotation.x += 0.005;
+                cube.rotation.y += 0.01;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        });
+        
+        // 创建文字纹理
+        function createTextTexture(text, color, font) {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            
+            canvas.width = 512;
+            canvas.height = 128;
+            
+            context.fillStyle = 'rgba(0, 0, 0, 0)';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            
+            context.font = font;
+            context.fillStyle = color;
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            context.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            const texture = new THREE.Texture(canvas);
+            texture.needsUpdate = true;
+            
+            return texture;
+        }
+    </script>
+
+
+</body></html>
